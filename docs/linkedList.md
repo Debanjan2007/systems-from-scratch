@@ -21,3 +21,18 @@ There are three types of Linkedlist,the three types of linked lists are:
 
 Implementation of Singly Linked List in C:
 [Singly Linked List Implementation in C](../basic/DS/linkedlist.c)
+
+## Doubly Linked List
+> Each node in a doubly linked list contains data, a pointer to the next node, and a pointer to the previous node. The last node has a pointer to null. The head of the list points to the first node.
+
+```bash
+        HEAD                                                       TAIL
+           │                                                         │
+           ▼                                                         ▼
+       ┌───────┬──────┬───────┐         ┌───────┬──────┬───────┐         ┌───────┬──────┬───────┐
+NULL ◄─┤ prev  │  10  │ next  ├────────►│ prev  │  20  │ next  ├────────►│ prev  │  30  │ next  ├─► NULL
+       └───────┴──────┴───────┘◄────────┴───────┴──────┴───────┘◄────────┴───────┴──────┴───────┘
+```
+
+Implementation of Doubly Linked List in C:
+[Doubly Linked List Implementation in C](../basic/DS/doublyLinkedList.c)
