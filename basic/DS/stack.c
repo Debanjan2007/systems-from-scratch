@@ -1,6 +1,6 @@
 ﻿#include<stdio.h>
-#define SIZE 5
-int stack[SIZE] = {0};
+const int SIZE = 5;
+int stack[SIZE];
 int top = -1;
 
 void push(int num){
