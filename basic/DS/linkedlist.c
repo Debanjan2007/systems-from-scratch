@@ -15,7 +15,7 @@ Node *CreateNode(int data)
     Node *newNode = (Node *)malloc(sizeof(Node)); // malloc() always returns void pointer so we need to typecast it to Node pointer
     if (newNode == NULL)
     {
-        perror("Error: Memory allocation failed\n");
+        perror("\nError: Memory allocation failed\n");
         exit(1);
     }
     newNode->data = data;
@@ -47,7 +47,7 @@ void DisplayNode(){
             printf("list ends here!");
         }
         temp = temp->next;
-    }while(temp->next != NULL);
+    }while(temp != NULL);
 }
 
 
@@ -58,21 +58,23 @@ int main()
     int data;
     do
     {
-        printf("Enter <1> to insert a node.\n<2> to display the linked list.\n<0> to exit: ");
+        printf("\nEnter <1> to insert a node.\n<2> to display the linked list.\n<0> to exit: ");
         scanf("%d", &choice);
         switch (choice)
         {
         case 0:
             printf("Exiting...\n");
+            exit(1);
             break;
         case 1:
-            printf("Enter integer data to insert: ");
+            printf("\nEnter integer data to insert: ");
             scanf("%d", &data);
             if (data < 0){
-                perror("Error: Negative data is not allowed\n");
+                perror("\nError: Negative data is not allowed\n");
                 break;
             }
             Node *newNode = CreateNode(data);
+            printf("\nNode with data %d is created.\n", newNode->data);
             if (Head == NULL){
                 Head = newNode;
             }
@@ -84,7 +86,7 @@ int main()
             DisplayNode();
             break;
         default:
-            perror("Error: Invalid choice\n");
+            perror("\nError: Invalid choice\n");
             break;
         }
     } while (choice != 0);
