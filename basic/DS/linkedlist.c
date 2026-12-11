@@ -10,6 +10,7 @@ typedef struct Node
 } Node;
 
 Node *Head = NULL; // head pointer for the linkedlist
+Node *Tail = NULL; // Tail pointer for the linkedlist that will help in deleting the last node in the linkedlist or evern search with the two pointer approach
 Node *CreateNode(int data)
 {
     Node *newNode = (Node *)malloc(sizeof(Node)); // malloc() always returns void pointer so we need to typecast it to Node pointer
@@ -31,6 +32,7 @@ void LinkToNode(Node *node)
         temp = temp->next;
     }
     temp->next = node;
+    Tail = node;
 }
 
 void DisplayNode(){
@@ -50,6 +52,20 @@ void DisplayNode(){
     }while(temp != NULL);
 }
 
+// delete node function in queue mecanism
+void DeleteNodeAsQueue(){
+    if(Head == NULL){
+        printf("Linked list is empty!\n");
+        return;
+    }
+    Node *temp = Head;
+    Head = Head->next;
+    free(temp);
+    printf("Node deleted from the linked list.\n");
+    return;
+}
+
+// delete node function in stack mecanism
 
 int main()
 {
@@ -58,7 +74,7 @@ int main()
     int data;
     do
     {
-        printf("\nEnter <1> to insert a node.\n<2> to display the linked list.\n<0> to exit: ");
+        printf("\nEnter <1> to insert a node.\n<2> to display the linked list.\n<3> to delete the first node.\n<4> to delete the last node.\n<0> to exit: ");
         scanf("%d", &choice);
         switch (choice)
         {
@@ -84,6 +100,12 @@ int main()
             break;
         case 2:
             DisplayNode();
+            break;
+        case 3:
+            DeleteNodeAsQueue();
+            break;
+        case 4:
+            // Function to delete the last node
             break;
         default:
             perror("\nError: Invalid choice\n");
