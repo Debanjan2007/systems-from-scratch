@@ -10,7 +10,6 @@ typedef struct Node
 } Node;
 
 Node *Head = NULL; // head pointer for the linkedlist
-Node *Tail = NULL; // Tail pointer for the linkedlist that will help in deleting the last node in the linkedlist or evern search with the two pointer approach
 Node *CreateNode(int data)
 {
     Node *newNode = (Node *)malloc(sizeof(Node)); // malloc() always returns void pointer so we need to typecast it to Node pointer
@@ -32,7 +31,6 @@ void LinkToNode(Node *node)
         temp = temp->next;
     }
     temp->next = node;
-    Tail = node;
 }
 
 void DisplayNode(){
@@ -64,8 +62,6 @@ void DeleteNodeAsQueue(){
     printf("Node deleted from the linked list.\n");
     return;
 }
-
-// delete node function in stack mecanism
 
 int main()
 {
